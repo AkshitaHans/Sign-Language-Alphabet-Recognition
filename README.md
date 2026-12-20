@@ -60,7 +60,7 @@ The trained model is saved in `.keras` format and loaded by the application for 
 1. Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/AkshitaHans/Sign-Language-Alphabet-Recognition.git
 cd Indian-Sign-Language-Recognition
 ```
 

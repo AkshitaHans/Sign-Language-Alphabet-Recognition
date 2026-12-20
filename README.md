@@ -1,89 +1,109 @@
 # Indian Sign Language Alphabet Recognition
 
-A CNN-based project for recognising **static Indian Sign Language alphabet signs (A–Z)**.
+A deep learning-based application for recognising Indian Sign Language (ISL) alphabet signs using Convolutional Neural Networks (CNN).
 
-## Project structure
+## Overview
+
+This project aims to recognise static Indian Sign Language alphabets (A–Z) from hand gesture images. A CNN model is trained on labelled hand sign images and used to predict the corresponding alphabet.
+
+The application provides an interactive interface where users can upload an image, use a webcam, or record a video to obtain alphabet predictions.
+
+## Features
+
+- Recognition of 26 Indian Sign Language alphabets (A–Z).
+- Image upload for alphabet prediction.
+- Webcam support for capturing hand signs.
+- Video recording and frame-by-frame alphabet predictions.
+- Displays the top five predicted classes with confidence scores.
+
+## Tech Stack
+
+- **Programming Language:** Python
+- **Deep Learning:** TensorFlow, Keras
+- **Numerical Computing:** NumPy
+- **Image Processing:** OpenCV, Pillow
+- **Interface:** Gradio
+- **Development Environment:** Google Colab, VS Code
+
+## Project Structure
 
 ```text
 Indian-Sign-Language-Recognition/
+│
 ├── app.py
 ├── requirements.txt
 ├── README.md
-├── .gitignore
+│
 └── models/
     ├── sign_language_model.keras
     └── class_names.json
 ```
 
-## Important: add your trained model files
+## Dataset
 
-The trained model is not included in this starter folder because it is saved in your Google Drive.
+The dataset consists of labelled images representing the 26 Indian Sign Language alphabet classes (A–Z), organised into training, validation and testing sets.
 
-Copy these two files from:
+## Model
 
-`SignLanguageRecognition/models/`
+A Convolutional Neural Network (CNN) was developed using TensorFlow and Keras to classify hand gesture images into their corresponding alphabet categories.
 
-into this project's `models/` folder:
+The trained model is saved in `.keras` format and loaded by the application for predictions.
 
-- `sign_language_model.keras`
-- `class_names.json`
+## Run Locally
 
-The app expects the following exact paths:
+### Prerequisites
 
-- `models/sign_language_model.keras`
-- `models/class_names.json`
+- Python 3.10 or compatible version supported by the dependencies.
 
-You do not need to copy the dataset to run the app.
+### Installation
 
-## Run in VS Code (Windows)
+1. Clone the repository:
 
-1. Extract this folder.
-2. Open the `Indian-Sign-Language-Recognition` folder in VS Code.
-3. Copy the two model files into the `models` folder.
-4. Open the VS Code terminal in the project folder.
-5. Create a virtual environment:
+```bash
+git clone YOUR_REPOSITORY_URL
+cd Indian-Sign-Language-Recognition
+```
 
-   ```powershell
-   py -m venv .venv
-   ```
+2. Create a virtual environment:
 
-6. Activate it in PowerShell:
+```bash
+python -m venv .venv
+```
 
-   ```powershell
-   .\.venv\Scripts\Activate.ps1
-   ```
+3. Activate the environment.
 
-   If PowerShell blocks activation, use Command Prompt instead:
+**Windows:**
 
-   ```cmd
-   .venv\Scripts\activate.bat
-   ```
+```powershell
+.\.venv\Scripts\activate
+```
 
-7. Install the dependencies:
+**macOS/Linux:**
 
-   ```powershell
-   python -m pip install --upgrade pip
-   python -m pip install -r requirements.txt
-   ```
+```bash
+source .venv/bin/activate
+```
 
-8. Start the app:
+4. Install dependencies:
 
-   ```powershell
-   python app.py
-   ```
+```bash
+pip install -r requirements.txt
+```
 
-9. Open the local URL printed in the terminal (usually `http://127.0.0.1:7860`).
+5. Start the application:
 
-## Features
+```bash
+python app.py
+```
 
-- Upload an image and view the top five alphabet predictions.
-- Capture a still image using the webcam.
-- Record or upload a video and classify selected frames.
+6. Open the local URL displayed in the terminal, usually:
 
-## Scope and limitations
+```text
+http://127.0.0.1:7860
+```
 
-The model was trained for static alphabet classification. Video mode samples frames and predicts each frame independently. It does **not** recognise motion-based signs, continuous signing, words, or full sentences.
+## Future Enhancements
 
-## Windows note
-
-If TensorFlow or one of its compiled libraries is blocked by Windows Smart App Control / an Application Control policy, installing the requirements may not resolve that policy restriction. The same trained model can still be used in Google Colab. Do not retrain the model just to run this app.
+- Improve prediction accuracy across different lighting conditions and backgrounds.
+- Extend recognition to dynamic signs and continuous sign language.
+- Explore real-time sign language recognition.

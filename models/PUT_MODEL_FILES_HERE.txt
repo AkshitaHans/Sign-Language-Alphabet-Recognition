@@ -1,0 +1,1 @@
+Copy sign_language_model.keras and class_names.json into this folder.
